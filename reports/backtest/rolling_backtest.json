@@ -1,0 +1,2160 @@
+{
+  "project": "Market-Specific Residential Valuation \u2014 Dubai DLD",
+  "status": "research_only",
+  "dataset_revision": "b677d16f302ae0c262102ebc73b3b1e152830e05",
+  "data_sha256": "369fcac2ea1cca0fc9075a87eb116082718a6a8c4f7e6fc3800d7bf869810601",
+  "source_code_sha256": "875b3571023aa93a48a9c432174f51180c66a88d5f9f95e818a9034b85c1c0a4",
+  "package_version": "1.1.0",
+  "runtime_versions": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0"
+  },
+  "method": "Expanding-window train / next-block calibration / subsequent locked test; no test-based tuning",
+  "origins": [
+    {
+      "name": "origin_2023",
+      "train_start": "2016-01-04",
+      "train_end": "2023-12-29",
+      "calibration_start": "2024-01-02",
+      "calibration_end": "2024-06-28",
+      "test_start": "2024-07-01",
+      "test_end": "2024-12-31",
+      "train_n": 165979,
+      "calibration_n": 22812,
+      "test_n": 25266,
+      "baseline_metrics": {
+        "n": 25266,
+        "mae_aed": 757921.7849283622,
+        "rmse_aed": 1521583.5572622104,
+        "wape": 0.41677698925321777,
+        "median_absolute_error_aed": 362167.5,
+        "mdape": 0.3170731707317073,
+        "r2": 0.3231325518925944
+      },
+      "model_metrics": {
+        "n": 25266,
+        "mae_aed": 414570.4242081714,
+        "rmse_aed": 874957.3787712365,
+        "wape": 0.22796997879041334,
+        "median_absolute_error_aed": 195631.772346112,
+        "mdape": 0.17295676220972103,
+        "r2": 0.7761867407609286,
+        "pi_80_empirical_coverage": 0.8190453573972928,
+        "pi_80_mean_width_aed": 1155291.275797916,
+        "pi_80_median_width_aed": 1198536.0733928867
+      },
+      "relative_wape_improvement_percent": 45.30168779257929,
+      "conformal_quantile_aed": 599268.0366964433,
+      "unsupported_area_type_rows": 22,
+      "unsupported_area_type_fraction": 0.000870735375603578,
+      "unsupported_area_type_metrics": {
+        "n": 22,
+        "mae_aed": 615084.8230019738,
+        "rmse_aed": 643033.2844296792,
+        "wape": 0.43982176660988526,
+        "median_absolute_error_aed": 506790.1453778298,
+        "mdape": 0.39090773525772676,
+        "r2": -2.9683929259500186,
+        "pi_80_empirical_coverage": 0.6363636363636364,
+        "pi_80_mean_width_aed": 1171546.2619904727,
+        "pi_80_median_width_aed": 1198536.0733928867
+      },
+      "supported_area_type_metrics": {
+        "n": 25244,
+        "mae_aed": 414395.6770693081,
+        "rmse_aed": 875132.6937719265,
+        "wape": 0.22782802504219424,
+        "median_absolute_error_aed": 195604.55097400735,
+        "mdape": 0.17286144441147053,
+        "r2": 0.7762760097250692,
+        "pi_80_empirical_coverage": 0.8192045634606243,
+        "pi_80_mean_width_aed": 1155277.109671461,
+        "pi_80_median_width_aed": 1198536.0733928867
+      },
+      "community_metrics_min_100_rows": [
+        {
+          "community": "Al Barsha South Fifth",
+          "n": 229,
+          "baseline_wape": 0.42292976566328544,
+          "model_metrics": {
+            "n": 229,
+            "mae_aed": 540332.9452316923,
+            "rmse_aed": 931750.4336023175,
+            "wape": 0.2906722655516432,
+            "median_absolute_error_aed": 253383.79062289977,
+            "mdape": 0.23093496704162902,
+            "r2": 0.7262995124484553,
+            "pi_80_empirical_coverage": 0.6943231441048034,
+            "pi_80_mean_width_aed": 1138213.009262643,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Barsha South Fourth",
+          "n": 2636,
+          "baseline_wape": 0.39092792907524687,
+          "model_metrics": {
+            "n": 2636,
+            "mae_aed": 253503.15832825,
+            "rmse_aed": 384313.9664872872,
+            "wape": 0.2396023575050153,
+            "median_absolute_error_aed": 168382.3857955481,
+            "mdape": 0.208193963363207,
+            "r2": 0.7207173188643231,
+            "pi_80_empirical_coverage": 0.9081942336874052,
+            "pi_80_mean_width_aed": 1156391.8490839293,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Barshaa South Second",
+          "n": 161,
+          "baseline_wape": 0.5411857702623056,
+          "model_metrics": {
+            "n": 161,
+            "mae_aed": 871997.0854778312,
+            "rmse_aed": 1086861.7825590018,
+            "wape": 0.3793169279418628,
+            "median_absolute_error_aed": 1052117.7336471458,
+            "mdape": 0.2722725818458092,
+            "r2": 0.428685185230096,
+            "pi_80_empirical_coverage": 0.40993788819875776,
+            "pi_80_mean_width_aed": 1188231.6169171822,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Barshaa South Third",
+          "n": 594,
+          "baseline_wape": 0.365798033202018,
+          "model_metrics": {
+            "n": 594,
+            "mae_aed": 217453.22498057337,
+            "rmse_aed": 275049.58871471294,
+            "wape": 0.26139542185476144,
+            "median_absolute_error_aed": 180697.57171789918,
+            "mdape": 0.2471897789319084,
+            "r2": 0.4610208701267968,
+            "pi_80_empirical_coverage": 0.9696969696969697,
+            "pi_80_mean_width_aed": 1120867.7126598016,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Hebiah Fifth",
+          "n": 451,
+          "baseline_wape": 0.34715591095808357,
+          "model_metrics": {
+            "n": 451,
+            "mae_aed": 142938.23721277705,
+            "rmse_aed": 176939.11179139078,
+            "wape": 0.19773898208465368,
+            "median_absolute_error_aed": 123617.79799611622,
+            "mdape": 0.1935574654451278,
+            "r2": 0.6987307987744733,
+            "pi_80_empirical_coverage": 0.9977827050997783,
+            "pi_80_mean_width_aed": 1115015.6948646721,
+            "pi_80_median_width_aed": 1104200.1472540153
+          }
+        },
+        {
+          "community": "Al Hebiah First",
+          "n": 509,
+          "baseline_wape": 0.3841120710816691,
+          "model_metrics": {
+            "n": 509,
+            "mae_aed": 252979.1914954353,
+            "rmse_aed": 466110.879170634,
+            "wape": 0.1911708128942806,
+            "median_absolute_error_aed": 117144.21394491219,
+            "mdape": 0.146655823261586,
+            "r2": 0.831476514654363,
+            "pi_80_empirical_coverage": 0.8939096267190569,
+            "pi_80_mean_width_aed": 1189180.2359128916,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Hebiah Fourth",
+          "n": 840,
+          "baseline_wape": 0.2968820999681337,
+          "model_metrics": {
+            "n": 840,
+            "mae_aed": 175335.74733298435,
+            "rmse_aed": 301048.27297841123,
+            "wape": 0.18645808060849475,
+            "median_absolute_error_aed": 88261.99683985114,
+            "mdape": 0.15025785644876866,
+            "r2": 0.8918064496618312,
+            "pi_80_empirical_coverage": 0.925,
+            "pi_80_mean_width_aed": 1114644.9896882789,
+            "pi_80_median_width_aed": 1134371.846772836
+          }
+        },
+        {
+          "community": "Al Hebiah Second",
+          "n": 162,
+          "baseline_wape": 0.285053318886701,
+          "model_metrics": {
+            "n": 162,
+            "mae_aed": 249920.76028861897,
+            "rmse_aed": 274248.77749247244,
+            "wape": 0.3252594136963512,
+            "median_absolute_error_aed": 262402.47345455276,
+            "mdape": 0.358148064981746,
+            "r2": -0.48511909755337923,
+            "pi_80_empirical_coverage": 1.0,
+            "pi_80_mean_width_aed": 1080166.7322371698,
+            "pi_80_median_width_aed": 1130112.9668254936
+          }
+        },
+        {
+          "community": "Al Hebiah Third",
+          "n": 461,
+          "baseline_wape": 0.3998053441519809,
+          "model_metrics": {
+            "n": 461,
+            "mae_aed": 359280.83642100834,
+            "rmse_aed": 815263.8866933992,
+            "wape": 0.16592804602232944,
+            "median_absolute_error_aed": 135033.12139642064,
+            "mdape": 0.1113655474499245,
+            "r2": 0.8660866637250247,
+            "pi_80_empirical_coverage": 0.8329718004338394,
+            "pi_80_mean_width_aed": 1172317.3007825539,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Jadaf",
+          "n": 301,
+          "baseline_wape": 0.4371725813740199,
+          "model_metrics": {
+            "n": 301,
+            "mae_aed": 292632.19898561534,
+            "rmse_aed": 638913.5089023546,
+            "wape": 0.2070015758352719,
+            "median_absolute_error_aed": 153816.6694899517,
+            "mdape": 0.13913606739935325,
+            "r2": 0.8199268459093783,
+            "pi_80_empirical_coverage": 0.9136212624584718,
+            "pi_80_mean_width_aed": 1196585.2315946005,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Khairan First",
+          "n": 517,
+          "baseline_wape": 0.28891127938395733,
+          "model_metrics": {
+            "n": 517,
+            "mae_aed": 373260.52308338095,
+            "rmse_aed": 504908.4296700671,
+            "wape": 0.14531584196511463,
+            "median_absolute_error_aed": 257567.7396108727,
+            "mdape": 0.12059367305395595,
+            "r2": 0.7256743772927958,
+            "pi_80_empirical_coverage": 0.7911025145067698,
+            "pi_80_mean_width_aed": 1197985.7292691565,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Kifaf",
+          "n": 104,
+          "baseline_wape": 0.34028099553281227,
+          "model_metrics": {
+            "n": 104,
+            "mae_aed": 436935.6623850447,
+            "rmse_aed": 838024.314375684,
+            "wape": 0.1432320161112611,
+            "median_absolute_error_aed": 259062.11787223292,
+            "mdape": 0.09886304760052071,
+            "r2": 0.638209163217714,
+            "pi_80_empirical_coverage": 0.8173076923076923,
+            "pi_80_mean_width_aed": 1198536.0733928867,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Merkadh",
+          "n": 1304,
+          "baseline_wape": 0.4804270297475768,
+          "model_metrics": {
+            "n": 1304,
+            "mae_aed": 199849.32864666329,
+            "rmse_aed": 341725.23773774254,
+            "wape": 0.1562991673691601,
+            "median_absolute_error_aed": 109659.98912678193,
+            "mdape": 0.1202870046735384,
+            "r2": 0.9090701118563624,
+            "pi_80_empirical_coverage": 0.941717791411043,
+            "pi_80_mean_width_aed": 1179856.5874092183,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Thanayah Fourth",
+          "n": 246,
+          "baseline_wape": 0.4459508141820087,
+          "model_metrics": {
+            "n": 246,
+            "mae_aed": 889645.7622044112,
+            "rmse_aed": 1030460.3935554636,
+            "wape": 0.22759693202830317,
+            "median_absolute_error_aed": 814897.0713032533,
+            "mdape": 0.21913450500438494,
+            "r2": 0.14639669293040214,
+            "pi_80_empirical_coverage": 0.3170731707317073,
+            "pi_80_mean_width_aed": 1198536.073392887,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Thanyah Fifth",
+          "n": 861,
+          "baseline_wape": 0.48820368361454186,
+          "model_metrics": {
+            "n": 861,
+            "mae_aed": 547424.0008151884,
+            "rmse_aed": 1077383.2563476167,
+            "wape": 0.3095927888388635,
+            "median_absolute_error_aed": 264050.51143423375,
+            "mdape": 0.19801497285178452,
+            "r2": 0.44810867579235036,
+            "pi_80_empirical_coverage": 0.7851335656213705,
+            "pi_80_mean_width_aed": 1194559.5612461572,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Thanyah Third",
+          "n": 417,
+          "baseline_wape": 0.4234176595154416,
+          "model_metrics": {
+            "n": 417,
+            "mae_aed": 526623.3465686264,
+            "rmse_aed": 1060724.2998045967,
+            "wape": 0.2140938626437761,
+            "median_absolute_error_aed": 279230.87433848646,
+            "mdape": 0.1558987229989904,
+            "r2": 0.7772793876783275,
+            "pi_80_empirical_coverage": 0.7482014388489209,
+            "pi_80_mean_width_aed": 1197617.4530094068,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Warsan First",
+          "n": 827,
+          "baseline_wape": 0.28036111154011006,
+          "model_metrics": {
+            "n": 827,
+            "mae_aed": 65778.87877761741,
+            "rmse_aed": 93122.8956678772,
+            "wape": 0.15972207900241167,
+            "median_absolute_error_aed": 53656.22538115649,
+            "mdape": 0.14595118433817045,
+            "r2": 0.7780925301164462,
+            "pi_80_empirical_coverage": 1.0,
+            "pi_80_mean_width_aed": 935177.1342182863,
+            "pi_80_median_width_aed": 936067.7823651251
+          }
+        },
+        {
+          "community": "Al Wasl",
+          "n": 218,
+          "baseline_wape": 0.3242277068966257,
+          "model_metrics": {
+            "n": 218,
+            "mae_aed": 762123.2132110527,
+            "rmse_aed": 1606638.4271013746,
+            "wape": 0.19544952390080303,
+            "median_absolute_error_aed": 395910.6893110906,
+            "mdape": 0.1264920537048762,
+            "r2": 0.5644173300278013,
+            "pi_80_empirical_coverage": 0.6743119266055045,
+            "pi_80_mean_width_aed": 1197656.1081163425,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Yelayiss 1",
+          "n": 204,
+          "baseline_wape": 0.34265425917912734,
+          "model_metrics": {
+            "n": 204,
+            "mae_aed": 590896.6962937892,
+            "rmse_aed": 672511.4376713361,
+            "wape": 0.19463565263667829,
+            "median_absolute_error_aed": 540916.0387949059,
+            "mdape": 0.18731500252332034,
+            "r2": -0.8089592806858434,
+            "pi_80_empirical_coverage": 0.5637254901960784,
+            "pi_80_mean_width_aed": 1198536.0733928867,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Al Yelayiss 2",
+          "n": 611,
+          "baseline_wape": 0.33601364747252227,
+          "model_metrics": {
+            "n": 611,
+            "mae_aed": 271580.6833891413,
+            "rmse_aed": 357372.06992007204,
+            "wape": 0.17920505444442872,
+            "median_absolute_error_aed": 200181.46573267842,
+            "mdape": 0.16255871788152193,
+            "r2": 0.7962881550681185,
+            "pi_80_empirical_coverage": 0.8952536824877251,
+            "pi_80_mean_width_aed": 1188453.0422845625,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Burj Khalifa",
+          "n": 1303,
+          "baseline_wape": 0.4788900201047531,
+          "model_metrics": {
+            "n": 1303,
+            "mae_aed": 822985.2255101928,
+            "rmse_aed": 1433280.4655900511,
+            "wape": 0.27730268337913444,
+            "median_absolute_error_aed": 510927.81469890685,
+            "mdape": 0.21334238991036383,
+            "r2": 0.5592386974588754,
+            "pi_80_empirical_coverage": 0.5610130468150422,
+            "pi_80_mean_width_aed": 1198384.663451772,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Business Bay",
+          "n": 1419,
+          "baseline_wape": 0.4629192818278532,
+          "model_metrics": {
+            "n": 1419,
+            "mae_aed": 433300.5845859978,
+            "rmse_aed": 1035277.2229975709,
+            "wape": 0.2359775053645613,
+            "median_absolute_error_aed": 242408.52723799786,
+            "mdape": 0.17582887394514551,
+            "r2": 0.7288826669917237,
+            "pi_80_empirical_coverage": 0.8639887244538408,
+            "pi_80_mean_width_aed": 1198232.6953755633,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Hadaeq Sheikh Mohammed Bin Rashid",
+          "n": 678,
+          "baseline_wape": 0.3793440466639041,
+          "model_metrics": {
+            "n": 678,
+            "mae_aed": 520614.44800007116,
+            "rmse_aed": 1021299.6239070828,
+            "wape": 0.1809255269053286,
+            "median_absolute_error_aed": 281358.1852717751,
+            "mdape": 0.13832252437398462,
+            "r2": 0.7802638537675155,
+            "pi_80_empirical_coverage": 0.8008849557522124,
+            "pi_80_mean_width_aed": 1198272.920718851,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Jabal Ali",
+          "n": 294,
+          "baseline_wape": 0.2268957229130509,
+          "model_metrics": {
+            "n": 294,
+            "mae_aed": 105665.74080136855,
+            "rmse_aed": 121193.67258229473,
+            "wape": 0.1820808933522909,
+            "median_absolute_error_aed": 97887.74558829778,
+            "mdape": 0.1803718622189512,
+            "r2": 0.03888425184560551,
+            "pi_80_empirical_coverage": 1.0,
+            "pi_80_mean_width_aed": 1073791.327685775,
+            "pi_80_median_width_aed": 1125979.9003696418
+          }
+        },
+        {
+          "community": "Jabal Ali First",
+          "n": 876,
+          "baseline_wape": 0.37999883717129035,
+          "model_metrics": {
+            "n": 876,
+            "mae_aed": 272566.35840723675,
+            "rmse_aed": 438853.63479641755,
+            "wape": 0.16034097740194533,
+            "median_absolute_error_aed": 151771.58316118666,
+            "mdape": 0.11814035893025696,
+            "r2": 0.8814617016770216,
+            "pi_80_empirical_coverage": 0.8664383561643836,
+            "pi_80_mean_width_aed": 1177298.3819892018,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Madinat Al Mataar",
+          "n": 650,
+          "baseline_wape": 0.38406936408833253,
+          "model_metrics": {
+            "n": 650,
+            "mae_aed": 260634.90442934394,
+            "rmse_aed": 399973.01453869604,
+            "wape": 0.2091913484605674,
+            "median_absolute_error_aed": 132700.65024205923,
+            "mdape": 0.1676876101928823,
+            "r2": 0.7476917559591687,
+            "pi_80_empirical_coverage": 0.8815384615384615,
+            "pi_80_mean_width_aed": 1143453.0059492022,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Marsa Dubai",
+          "n": 2059,
+          "baseline_wape": 0.48295080815674857,
+          "model_metrics": {
+            "n": 2059,
+            "mae_aed": 757224.5996890285,
+            "rmse_aed": 1332379.303902139,
+            "wape": 0.30142442802510394,
+            "median_absolute_error_aed": 405364.6703964295,
+            "mdape": 0.23200271347638496,
+            "r2": 0.505330189143963,
+            "pi_80_empirical_coverage": 0.6415735794074794,
+            "pi_80_mean_width_aed": 1197367.6400548145,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Me'Aisem First",
+          "n": 650,
+          "baseline_wape": 0.5238467836736788,
+          "model_metrics": {
+            "n": 650,
+            "mae_aed": 276986.07646999735,
+            "rmse_aed": 654752.2668749121,
+            "wape": 0.2174286848188384,
+            "median_absolute_error_aed": 126127.02903618966,
+            "mdape": 0.17278419321241556,
+            "r2": 0.9024832187000781,
+            "pi_80_empirical_coverage": 0.9261538461538461,
+            "pi_80_mean_width_aed": 1110396.5720986268,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Mirdif",
+          "n": 138,
+          "baseline_wape": 0.3603927750614955,
+          "model_metrics": {
+            "n": 138,
+            "mae_aed": 326509.99177845643,
+            "rmse_aed": 463625.8066597134,
+            "wape": 0.15365086277186085,
+            "median_absolute_error_aed": 229151.38096693705,
+            "mdape": 0.12796074663361373,
+            "r2": 0.8733470238231139,
+            "pi_80_empirical_coverage": 0.855072463768116,
+            "pi_80_mean_width_aed": 1197628.2500859252,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Nad Al Shiba First",
+          "n": 167,
+          "baseline_wape": 0.3839320365436423,
+          "model_metrics": {
+            "n": 167,
+            "mae_aed": 478700.4988603776,
+            "rmse_aed": 1010641.9964086133,
+            "wape": 0.16814697751697583,
+            "median_absolute_error_aed": 207972.3646719968,
+            "mdape": 0.12421416356848958,
+            "r2": 0.9058245391189681,
+            "pi_80_empirical_coverage": 0.8263473053892215,
+            "pi_80_mean_width_aed": 1196275.075213903,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Nadd Hessa",
+          "n": 587,
+          "baseline_wape": 0.3272265654888983,
+          "model_metrics": {
+            "n": 587,
+            "mae_aed": 132696.19579559975,
+            "rmse_aed": 178037.6280655092,
+            "wape": 0.21332257333763233,
+            "median_absolute_error_aed": 94775.49296440743,
+            "mdape": 0.18821735216163576,
+            "r2": 0.6003694047772995,
+            "pi_80_empirical_coverage": 0.9931856899488927,
+            "pi_80_mean_width_aed": 1051896.1465083146,
+            "pi_80_median_width_aed": 1071091.273162372
+          }
+        },
+        {
+          "community": "Palm Jumeirah",
+          "n": 507,
+          "baseline_wape": 0.47074102437167725,
+          "model_metrics": {
+            "n": 507,
+            "mae_aed": 936667.1787575919,
+            "rmse_aed": 1785960.9521926593,
+            "wape": 0.2269168721239917,
+            "median_absolute_error_aed": 415068.3383967709,
+            "mdape": 0.1396810554240545,
+            "r2": 0.592443551789791,
+            "pi_80_empirical_coverage": 0.6291913214990138,
+            "pi_80_mean_width_aed": 1198536.073392887,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Saih Shuaib 2",
+          "n": 149,
+          "baseline_wape": 0.5003578862885416,
+          "model_metrics": {
+            "n": 149,
+            "mae_aed": 338328.6017571784,
+            "rmse_aed": 401825.41221775656,
+            "wape": 0.4367741241214351,
+            "median_absolute_error_aed": 313894.2323450679,
+            "mdape": 0.4083982661063583,
+            "r2": -1.4009608503002373,
+            "pi_80_empirical_coverage": 0.8926174496644296,
+            "pi_80_mean_width_aed": 1019426.8001925057,
+            "pi_80_median_width_aed": 995646.3437470132
+          }
+        },
+        {
+          "community": "Wadi Al Safa 2",
+          "n": 338,
+          "baseline_wape": 0.37930910557007824,
+          "model_metrics": {
+            "n": 338,
+            "mae_aed": 316937.47175638203,
+            "rmse_aed": 434057.5134476932,
+            "wape": 0.25824413203062396,
+            "median_absolute_error_aed": 186221.54392484413,
+            "mdape": 0.2327368957154117,
+            "r2": 0.8918340953453325,
+            "pi_80_empirical_coverage": 0.8136094674556213,
+            "pi_80_mean_width_aed": 1091361.9106036995,
+            "pi_80_median_width_aed": 1038040.0075068612
+          }
+        },
+        {
+          "community": "Wadi Al Safa 3",
+          "n": 386,
+          "baseline_wape": 0.41493926308423956,
+          "model_metrics": {
+            "n": 386,
+            "mae_aed": 559583.9169669349,
+            "rmse_aed": 1248767.8911379992,
+            "wape": 0.2340505028068411,
+            "median_absolute_error_aed": 231210.73332884326,
+            "mdape": 0.17214203373957024,
+            "r2": 0.6940978827564186,
+            "pi_80_empirical_coverage": 0.7953367875647669,
+            "pi_80_mean_width_aed": 1188618.2614693493,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Wadi Al Safa 5",
+          "n": 1083,
+          "baseline_wape": 0.3354002524512504,
+          "model_metrics": {
+            "n": 1083,
+            "mae_aed": 327618.90751908405,
+            "rmse_aed": 530774.2662601111,
+            "wape": 0.18812545781519205,
+            "median_absolute_error_aed": 160948.05396758456,
+            "mdape": 0.16784090746503005,
+            "r2": 0.889342168409167,
+            "pi_80_empirical_coverage": 0.8180978762696214,
+            "pi_80_mean_width_aed": 1137255.7058580627,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Wadi Al Safa 6",
+          "n": 187,
+          "baseline_wape": 0.48356591113177844,
+          "model_metrics": {
+            "n": 187,
+            "mae_aed": 1459184.4746143958,
+            "rmse_aed": 2208074.5408153897,
+            "wape": 0.24005321954264597,
+            "median_absolute_error_aed": 939730.5623729331,
+            "mdape": 0.17958743553586892,
+            "r2": 0.4708143065773164,
+            "pi_80_empirical_coverage": 0.2994652406417112,
+            "pi_80_mean_width_aed": 1196935.3774774962,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Wadi Al Safa 7",
+          "n": 384,
+          "baseline_wape": 0.4265945028306788,
+          "model_metrics": {
+            "n": 384,
+            "mae_aed": 463900.42662063637,
+            "rmse_aed": 737119.1543189128,
+            "wape": 0.20881376505606336,
+            "median_absolute_error_aed": 204360.9698674716,
+            "mdape": 0.1847547288003423,
+            "r2": 0.8652532948018562,
+            "pi_80_empirical_coverage": 0.7135416666666666,
+            "pi_80_mean_width_aed": 1164641.0850029124,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        },
+        {
+          "community": "Warsan Fourth",
+          "n": 450,
+          "baseline_wape": 0.392250695402433,
+          "model_metrics": {
+            "n": 450,
+            "mae_aed": 149028.12226613172,
+            "rmse_aed": 179864.72376543682,
+            "wape": 0.26719453794293024,
+            "median_absolute_error_aed": 120853.68862652444,
+            "mdape": 0.24589830298412108,
+            "r2": -0.12146537133051716,
+            "pi_80_empirical_coverage": 1.0,
+            "pi_80_mean_width_aed": 1002204.2157696637,
+            "pi_80_median_width_aed": 1002912.249611329
+          }
+        },
+        {
+          "community": "Zaabeel Second",
+          "n": 163,
+          "baseline_wape": 0.31013681341868915,
+          "model_metrics": {
+            "n": 163,
+            "mae_aed": 498032.4680345706,
+            "rmse_aed": 827916.5010661378,
+            "wape": 0.14467651181560276,
+            "median_absolute_error_aed": 301009.42106142826,
+            "mdape": 0.1075701246763553,
+            "r2": 0.6602613154781066,
+            "pi_80_empirical_coverage": 0.7055214723926381,
+            "pi_80_mean_width_aed": 1198536.0733928867,
+            "pi_80_median_width_aed": 1198536.0733928867
+          }
+        }
+      ],
+      "moving_block_bootstrap_95ci": {
+        "status": "computed",
+        "method": "moving-block bootstrap over consecutive calendar months",
+        "replicates": 1000,
+        "number_of_test_months": 6,
+        "block_length_months": 3,
+        "interval_level": 0.95,
+        "intervals": {
+          "wape": [
+            0.22018432969366072,
+            0.2352397059650012
+          ],
+          "mae_aed": [
+            390305.3464273209,
+            438390.1664438674
+          ],
+          "pi80_coverage": [
+            0.8123137254901961,
+            0.8259028443592202
+          ],
+          "wape_improvement_vs_baseline": [
+            44.649376971080244,
+            46.02945057603416
+          ]
+        },
+        "caveat": "Intervals are descriptive; few time blocks, missing months, and regime changes limit inference."
+      }
+    },
+    {
+      "name": "origin_2024",
+      "train_start": "2016-01-04",
+      "train_end": "2024-12-31",
+      "calibration_start": "2025-01-02",
+      "calibration_end": "2025-06-30",
+      "test_start": "2025-07-01",
+      "test_end": "2025-12-31",
+      "train_n": 214057,
+      "calibration_n": 24884,
+      "test_n": 25069,
+      "baseline_metrics": {
+        "n": 25069,
+        "mae_aed": 844734.0701663409,
+        "rmse_aed": 1719839.9820578843,
+        "wape": 0.44441830376410485,
+        "median_absolute_error_aed": 375000.0,
+        "mdape": 0.3263157894736842,
+        "r2": 0.2762157890939688
+      },
+      "model_metrics": {
+        "n": 25069,
+        "mae_aed": 397016.44930270436,
+        "rmse_aed": 849602.5763665918,
+        "wape": 0.20887209738185608,
+        "median_absolute_error_aed": 187580.11431546486,
+        "mdape": 0.1542940024134432,
+        "r2": 0.8233699205461342,
+        "pi_80_empirical_coverage": 0.8175435797199728,
+        "pi_80_mean_width_aed": 1082709.3868027676,
+        "pi_80_median_width_aed": 1100036.9908734132
+      },
+      "relative_wape_improvement_percent": 53.001013771763006,
+      "conformal_quantile_aed": 550018.4954367066,
+      "unsupported_area_type_rows": 76,
+      "unsupported_area_type_fraction": 0.003031632693765208,
+      "unsupported_area_type_metrics": {
+        "n": 76,
+        "mae_aed": 565250.3346893847,
+        "rmse_aed": 1095950.609622909,
+        "wape": 0.6480558206612853,
+        "median_absolute_error_aed": 296288.38049464766,
+        "mdape": 0.6381548969276253,
+        "r2": 0.07704021727741539,
+        "pi_80_empirical_coverage": 0.8289473684210527,
+        "pi_80_mean_width_aed": 1100036.9908734132,
+        "pi_80_median_width_aed": 1100036.9908734132
+      },
+      "supported_area_type_metrics": {
+        "n": 24993,
+        "mae_aed": 396504.8750503382,
+        "rmse_aed": 848744.430766822,
+        "wape": 0.20826027163230157,
+        "median_absolute_error_aed": 186517.1644662032,
+        "mdape": 0.15375604524263653,
+        "r2": 0.8239524123812018,
+        "pi_80_empirical_coverage": 0.8175089024926979,
+        "pi_80_mean_width_aed": 1082656.6961330054,
+        "pi_80_median_width_aed": 1100036.9908734132
+      },
+      "community_metrics_min_100_rows": [
+        {
+          "community": "Al Barsha South Fifth",
+          "n": 418,
+          "baseline_wape": 0.4440148383922168,
+          "model_metrics": {
+            "n": 418,
+            "mae_aed": 418821.86048490694,
+            "rmse_aed": 660849.6498649141,
+            "wape": 0.24588526587276407,
+            "median_absolute_error_aed": 314371.3832108735,
+            "mdape": 0.22467365948962464,
+            "r2": 0.8018405780295599,
+            "pi_80_empirical_coverage": 0.7799043062200957,
+            "pi_80_mean_width_aed": 1078054.121555461,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Barsha South Fourth",
+          "n": 2984,
+          "baseline_wape": 0.4017574829759688,
+          "model_metrics": {
+            "n": 2984,
+            "mae_aed": 250605.46433494205,
+            "rmse_aed": 364710.98590278334,
+            "wape": 0.22357303713003818,
+            "median_absolute_error_aed": 179321.05554514832,
+            "mdape": 0.1877102360630525,
+            "r2": 0.7163193705204189,
+            "pi_80_empirical_coverage": 0.9061662198391421,
+            "pi_80_mean_width_aed": 1094407.6138681069,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Barshaa South Second",
+          "n": 153,
+          "baseline_wape": 0.5124601628117592,
+          "model_metrics": {
+            "n": 153,
+            "mae_aed": 281873.6237300316,
+            "rmse_aed": 492568.4173003364,
+            "wape": 0.17218675951848736,
+            "median_absolute_error_aed": 178496.5501995997,
+            "mdape": 0.13491379653357455,
+            "r2": 0.8596485365333999,
+            "pi_80_empirical_coverage": 0.8888888888888888,
+            "pi_80_mean_width_aed": 1099878.9972575433,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Barshaa South Third",
+          "n": 756,
+          "baseline_wape": 0.3644104844818991,
+          "model_metrics": {
+            "n": 756,
+            "mae_aed": 177616.0962010164,
+            "rmse_aed": 239230.6721370886,
+            "wape": 0.1982594967976202,
+            "median_absolute_error_aed": 133253.64412869795,
+            "mdape": 0.16723384224601306,
+            "r2": 0.6173261312077127,
+            "pi_80_empirical_coverage": 0.9629629629629629,
+            "pi_80_mean_width_aed": 1081703.4718286297,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Hebiah Fifth",
+          "n": 222,
+          "baseline_wape": 0.34434855445580054,
+          "model_metrics": {
+            "n": 222,
+            "mae_aed": 156042.08297058506,
+            "rmse_aed": 206029.03997528148,
+            "wape": 0.1737489713432285,
+            "median_absolute_error_aed": 118305.82717700582,
+            "mdape": 0.14576651531335316,
+            "r2": 0.6847102287770793,
+            "pi_80_empirical_coverage": 0.972972972972973,
+            "pi_80_mean_width_aed": 1084671.6626864437,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Hebiah First",
+          "n": 707,
+          "baseline_wape": 0.2994996947742363,
+          "model_metrics": {
+            "n": 707,
+            "mae_aed": 276731.20641347556,
+            "rmse_aed": 437811.17719581944,
+            "wape": 0.21771996952603917,
+            "median_absolute_error_aed": 195901.42669785058,
+            "mdape": 0.18997191380843034,
+            "r2": 0.7951621017478696,
+            "pi_80_empirical_coverage": 0.9335219236209336,
+            "pi_80_mean_width_aed": 1096648.8738763302,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Hebiah Fourth",
+          "n": 945,
+          "baseline_wape": 0.3270476266986787,
+          "model_metrics": {
+            "n": 945,
+            "mae_aed": 220845.97843669786,
+            "rmse_aed": 486523.48209127545,
+            "wape": 0.18051751028029345,
+            "median_absolute_error_aed": 68792.19990709948,
+            "mdape": 0.10635109622295984,
+            "r2": 0.886617430075417,
+            "pi_80_empirical_coverage": 0.8899470899470899,
+            "pi_80_mean_width_aed": 1062651.203951498,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Hebiah Second",
+          "n": 280,
+          "baseline_wape": 0.2863590554505284,
+          "model_metrics": {
+            "n": 280,
+            "mae_aed": 84142.40947868336,
+            "rmse_aed": 112121.40324444116,
+            "wape": 0.1235503673531255,
+            "median_absolute_error_aed": 62163.55203257565,
+            "mdape": 0.11568339345339022,
+            "r2": 0.7852753041761084,
+            "pi_80_empirical_coverage": 1.0,
+            "pi_80_mean_width_aed": 1098844.085648572,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Hebiah Sixth",
+          "n": 216,
+          "baseline_wape": 0.34718298354745075,
+          "model_metrics": {
+            "n": 216,
+            "mae_aed": 581216.2546253334,
+            "rmse_aed": 743112.0706814433,
+            "wape": 0.15322708900778303,
+            "median_absolute_error_aed": 520016.6285979529,
+            "mdape": 0.15180867654841745,
+            "r2": 0.6401106628685911,
+            "pi_80_empirical_coverage": 0.5740740740740741,
+            "pi_80_mean_width_aed": 1100036.9908734132,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Hebiah Third",
+          "n": 387,
+          "baseline_wape": 0.4330873530887919,
+          "model_metrics": {
+            "n": 387,
+            "mae_aed": 281750.85151826474,
+            "rmse_aed": 630492.8770413831,
+            "wape": 0.1514359033728443,
+            "median_absolute_error_aed": 104455.3555416069,
+            "mdape": 0.09693724892929063,
+            "r2": 0.905709720000061,
+            "pi_80_empirical_coverage": 0.8811369509043928,
+            "pi_80_mean_width_aed": 1095246.8490848439,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Jadaf",
+          "n": 271,
+          "baseline_wape": 0.37404667690393734,
+          "model_metrics": {
+            "n": 271,
+            "mae_aed": 267995.8343046278,
+            "rmse_aed": 412726.9014864285,
+            "wape": 0.19370276337165307,
+            "median_absolute_error_aed": 181305.95509826916,
+            "mdape": 0.16150617063902611,
+            "r2": 0.7499434508489277,
+            "pi_80_empirical_coverage": 0.8634686346863468,
+            "pi_80_mean_width_aed": 1099793.2385832432,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Khairan First",
+          "n": 736,
+          "baseline_wape": 0.3093828480887741,
+          "model_metrics": {
+            "n": 736,
+            "mae_aed": 315364.0874901758,
+            "rmse_aed": 457570.5161524943,
+            "wape": 0.11524593765028752,
+            "median_absolute_error_aed": 204420.63264013047,
+            "mdape": 0.08676627643395021,
+            "r2": 0.8405205335069661,
+            "pi_80_empirical_coverage": 0.8247282608695652,
+            "pi_80_mean_width_aed": 1099834.8331826725,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Merkadh",
+          "n": 1216,
+          "baseline_wape": 0.43922185158567995,
+          "model_metrics": {
+            "n": 1216,
+            "mae_aed": 232853.7268790455,
+            "rmse_aed": 545521.4753945221,
+            "wape": 0.14802651943128647,
+            "median_absolute_error_aed": 154983.5934981401,
+            "mdape": 0.12722067715852858,
+            "r2": 0.8914693487033983,
+            "pi_80_empirical_coverage": 0.9375,
+            "pi_80_mean_width_aed": 1099760.9488646137,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Safouh Second",
+          "n": 227,
+          "baseline_wape": 2.881224815086993,
+          "model_metrics": {
+            "n": 227,
+            "mae_aed": 460361.47058599297,
+            "rmse_aed": 1209458.8694312263,
+            "wape": 0.4124658734042878,
+            "median_absolute_error_aed": 222484.6626286324,
+            "mdape": 0.5987586991680304,
+            "r2": 0.785528323569676,
+            "pi_80_empirical_coverage": 0.8986784140969163,
+            "pi_80_mean_width_aed": 1066163.0386289065,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Thanayah Fourth",
+          "n": 229,
+          "baseline_wape": 0.4737904167250526,
+          "model_metrics": {
+            "n": 229,
+            "mae_aed": 839427.6269208643,
+            "rmse_aed": 1038141.8149015093,
+            "wape": 0.18970454768835737,
+            "median_absolute_error_aed": 657249.3533364921,
+            "mdape": 0.17137005276570633,
+            "r2": 0.3563957915477587,
+            "pi_80_empirical_coverage": 0.39737991266375544,
+            "pi_80_mean_width_aed": 1100036.9908734132,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Thanyah Fifth",
+          "n": 655,
+          "baseline_wape": 0.4614370493305628,
+          "model_metrics": {
+            "n": 655,
+            "mae_aed": 364455.1304042682,
+            "rmse_aed": 920809.1995845676,
+            "wape": 0.20498397458614437,
+            "median_absolute_error_aed": 168417.45922657102,
+            "mdape": 0.12032980603887783,
+            "r2": 0.6443137735757907,
+            "pi_80_empirical_coverage": 0.8595419847328244,
+            "pi_80_mean_width_aed": 1099366.8444178985,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Thanyah Third",
+          "n": 330,
+          "baseline_wape": 0.4512514812331286,
+          "model_metrics": {
+            "n": 330,
+            "mae_aed": 543684.4775351902,
+            "rmse_aed": 1622731.8028904838,
+            "wape": 0.20288748842160897,
+            "median_absolute_error_aed": 251339.96570281952,
+            "mdape": 0.13357070038197522,
+            "r2": 0.7095050464241313,
+            "pi_80_empirical_coverage": 0.7848484848484848,
+            "pi_80_mean_width_aed": 1100036.9908734132,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Warsan First",
+          "n": 822,
+          "baseline_wape": 0.3116706068983443,
+          "model_metrics": {
+            "n": 822,
+            "mae_aed": 60890.49549944137,
+            "rmse_aed": 87409.7159003009,
+            "wape": 0.13344790138575333,
+            "median_absolute_error_aed": 44275.83272292686,
+            "mdape": 0.11647749546619159,
+            "r2": 0.8465017344109342,
+            "pi_80_empirical_coverage": 1.0,
+            "pi_80_mean_width_aed": 929553.8963566003,
+            "pi_80_median_width_aed": 936973.7953929179
+          }
+        },
+        {
+          "community": "Al Wasl",
+          "n": 158,
+          "baseline_wape": 0.362732035388347,
+          "model_metrics": {
+            "n": 158,
+            "mae_aed": 1111201.5384067402,
+            "rmse_aed": 1370279.6776808493,
+            "wape": 0.24218712100828854,
+            "median_absolute_error_aed": 851268.6065773356,
+            "mdape": 0.22917753806301006,
+            "r2": 0.518590155607091,
+            "pi_80_empirical_coverage": 0.2468354430379747,
+            "pi_80_mean_width_aed": 1100036.990873413,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Yelayiss 1",
+          "n": 124,
+          "baseline_wape": 0.3873446677707219,
+          "model_metrics": {
+            "n": 124,
+            "mae_aed": 469806.5003012712,
+            "rmse_aed": 559812.4886633015,
+            "wape": 0.13881549816486394,
+            "median_absolute_error_aed": 406693.1467874199,
+            "mdape": 0.11841303174766768,
+            "r2": 0.3211691682456388,
+            "pi_80_empirical_coverage": 0.7016129032258065,
+            "pi_80_mean_width_aed": 1100036.9908734132,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Yelayiss 2",
+          "n": 658,
+          "baseline_wape": 0.3818792398388121,
+          "model_metrics": {
+            "n": 658,
+            "mae_aed": 302640.6476753361,
+            "rmse_aed": 375634.26692425454,
+            "wape": 0.169735679244882,
+            "median_absolute_error_aed": 237668.52681553154,
+            "mdape": 0.16167905990005332,
+            "r2": 0.8464823740327323,
+            "pi_80_empirical_coverage": 0.8647416413373861,
+            "pi_80_mean_width_aed": 1094804.3973208612,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Al Yufrah 1",
+          "n": 122,
+          "baseline_wape": 0.2176353875302183,
+          "model_metrics": {
+            "n": 122,
+            "mae_aed": 352137.0696483866,
+            "rmse_aed": 389578.9447096369,
+            "wape": 0.11915803377745925,
+            "median_absolute_error_aed": 343509.8283471719,
+            "mdape": 0.11411297739409051,
+            "r2": 0.413126329591343,
+            "pi_80_empirical_coverage": 0.9262295081967213,
+            "pi_80_mean_width_aed": 1100036.9908734132,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Burj Khalifa",
+          "n": 1093,
+          "baseline_wape": 0.5006716402404421,
+          "model_metrics": {
+            "n": 1093,
+            "mae_aed": 876228.13517408,
+            "rmse_aed": 1442795.5194089084,
+            "wape": 0.26012788892940336,
+            "median_absolute_error_aed": 570835.8669083188,
+            "mdape": 0.2173905527041672,
+            "r2": 0.6711889318870841,
+            "pi_80_empirical_coverage": 0.4876486733760293,
+            "pi_80_mean_width_aed": 1099919.6420688662,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Business Bay",
+          "n": 1375,
+          "baseline_wape": 0.4689910313395446,
+          "model_metrics": {
+            "n": 1375,
+            "mae_aed": 426935.90882160765,
+            "rmse_aed": 925216.664100697,
+            "wape": 0.22123563314475916,
+            "median_absolute_error_aed": 237151.53020719648,
+            "mdape": 0.1674293578322042,
+            "r2": 0.81471671057879,
+            "pi_80_empirical_coverage": 0.8174545454545454,
+            "pi_80_mean_width_aed": 1099735.5491895722,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Hadaeq Sheikh Mohammed Bin Rashid",
+          "n": 670,
+          "baseline_wape": 0.42289192211414894,
+          "model_metrics": {
+            "n": 670,
+            "mae_aed": 498911.1826399661,
+            "rmse_aed": 982860.553356027,
+            "wape": 0.17303009292258104,
+            "median_absolute_error_aed": 244154.87849641393,
+            "mdape": 0.12179110682766328,
+            "r2": 0.8299374408052989,
+            "pi_80_empirical_coverage": 0.7671641791044777,
+            "pi_80_mean_width_aed": 1100023.6880147262,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Jabal Ali",
+          "n": 316,
+          "baseline_wape": 0.25356756633416544,
+          "model_metrics": {
+            "n": 316,
+            "mae_aed": 76193.75001946696,
+            "rmse_aed": 82281.43006646706,
+            "wape": 0.1202961813803824,
+            "median_absolute_error_aed": 74668.66288389024,
+            "mdape": 0.12491132353386075,
+            "r2": 0.6193263854098987,
+            "pi_80_empirical_coverage": 1.0,
+            "pi_80_mean_width_aed": 1045811.1589144313,
+            "pi_80_median_width_aed": 1028629.0524963146
+          }
+        },
+        {
+          "community": "Jabal Ali First",
+          "n": 684,
+          "baseline_wape": 0.3908898832686178,
+          "model_metrics": {
+            "n": 684,
+            "mae_aed": 304404.16522821394,
+            "rmse_aed": 539033.3119459143,
+            "wape": 0.16912617882313594,
+            "median_absolute_error_aed": 171559.03868631023,
+            "mdape": 0.12978493224033788,
+            "r2": 0.8736790089877149,
+            "pi_80_empirical_coverage": 0.8406432748538012,
+            "pi_80_mean_width_aed": 1089215.028827752,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Jabal Ali Industrial Second",
+          "n": 102,
+          "baseline_wape": 0.27955700190296495,
+          "model_metrics": {
+            "n": 102,
+            "mae_aed": 137287.92019658396,
+            "rmse_aed": 175443.29623045606,
+            "wape": 0.2068809282992492,
+            "median_absolute_error_aed": 97487.80435122608,
+            "mdape": 0.157288029920354,
+            "r2": 0.3839591778056134,
+            "pi_80_empirical_coverage": 1.0,
+            "pi_80_mean_width_aed": 1062060.315389933,
+            "pi_80_median_width_aed": 1077676.687932129
+          }
+        },
+        {
+          "community": "Madinat Al Mataar",
+          "n": 844,
+          "baseline_wape": 0.4405188168475413,
+          "model_metrics": {
+            "n": 844,
+            "mae_aed": 343706.2548564647,
+            "rmse_aed": 558911.8837830034,
+            "wape": 0.2028886626350477,
+            "median_absolute_error_aed": 131285.2798641316,
+            "mdape": 0.1601046877606836,
+            "r2": 0.8401551703994243,
+            "pi_80_empirical_coverage": 0.7890995260663507,
+            "pi_80_mean_width_aed": 1068506.2980582863,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Marsa Dubai",
+          "n": 1584,
+          "baseline_wape": 0.4954634511574252,
+          "model_metrics": {
+            "n": 1584,
+            "mae_aed": 834860.954229289,
+            "rmse_aed": 1366774.349415825,
+            "wape": 0.2942031731555468,
+            "median_absolute_error_aed": 475364.596752618,
+            "mdape": 0.2403166157137558,
+            "r2": 0.5624639342645723,
+            "pi_80_empirical_coverage": 0.5473484848484849,
+            "pi_80_mean_width_aed": 1099823.9016241613,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Me'Aisem First",
+          "n": 640,
+          "baseline_wape": 0.5179905236463801,
+          "model_metrics": {
+            "n": 640,
+            "mae_aed": 348798.75624273316,
+            "rmse_aed": 1024143.1776917953,
+            "wape": 0.24281265315586734,
+            "median_absolute_error_aed": 102205.3521128901,
+            "mdape": 0.14560365048330987,
+            "r2": 0.8372366774057887,
+            "pi_80_empirical_coverage": 0.8734375,
+            "pi_80_mean_width_aed": 1043322.0989719114,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Nad Al Shiba First",
+          "n": 118,
+          "baseline_wape": 0.4368829454551388,
+          "model_metrics": {
+            "n": 118,
+            "mae_aed": 717533.416667492,
+            "rmse_aed": 1666398.2435514436,
+            "wape": 0.20186000562030867,
+            "median_absolute_error_aed": 270435.1214924733,
+            "mdape": 0.1289596177452652,
+            "r2": 0.8438506792148699,
+            "pi_80_empirical_coverage": 0.6864406779661016,
+            "pi_80_mean_width_aed": 1100036.9908734132,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Nadd Hessa",
+          "n": 681,
+          "baseline_wape": 0.383433361421231,
+          "model_metrics": {
+            "n": 681,
+            "mae_aed": 157991.86782356733,
+            "rmse_aed": 224323.8148224415,
+            "wape": 0.20189821068563413,
+            "median_absolute_error_aed": 115907.59777684626,
+            "mdape": 0.1738270727098518,
+            "r2": 0.5773433001859523,
+            "pi_80_empirical_coverage": 0.9676945668135095,
+            "pi_80_mean_width_aed": 1065468.5107697689,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Palm Jumeirah",
+          "n": 380,
+          "baseline_wape": 0.5286549349664817,
+          "model_metrics": {
+            "n": 380,
+            "mae_aed": 1154806.378471925,
+            "rmse_aed": 2046156.75066651,
+            "wape": 0.22856330010217235,
+            "median_absolute_error_aed": 574107.6024852297,
+            "mdape": 0.1499974947744729,
+            "r2": 0.6914841035791283,
+            "pi_80_empirical_coverage": 0.4789473684210526,
+            "pi_80_mean_width_aed": 1100036.9908734132,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Saih Shuaib 2",
+          "n": 105,
+          "baseline_wape": 0.3788972222359576,
+          "model_metrics": {
+            "n": 105,
+            "mae_aed": 70255.17826405344,
+            "rmse_aed": 111831.80306338797,
+            "wape": 0.09425397081318192,
+            "median_absolute_error_aed": 35894.87046210503,
+            "mdape": 0.07434025794135297,
+            "r2": 0.8996637089996792,
+            "pi_80_empirical_coverage": 1.0,
+            "pi_80_mean_width_aed": 1055789.0942274625,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Wadi Al Safa 2",
+          "n": 279,
+          "baseline_wape": 0.4322900333852893,
+          "model_metrics": {
+            "n": 279,
+            "mae_aed": 249461.74636052115,
+            "rmse_aed": 326483.88015644555,
+            "wape": 0.21592824942902397,
+            "median_absolute_error_aed": 252107.80392197822,
+            "mdape": 0.2320195383926395,
+            "r2": 0.8840207058328102,
+            "pi_80_empirical_coverage": 0.96415770609319,
+            "pi_80_mean_width_aed": 1083744.3912324274,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Wadi Al Safa 3",
+          "n": 636,
+          "baseline_wape": 0.3684460246956434,
+          "model_metrics": {
+            "n": 636,
+            "mae_aed": 392858.95744972053,
+            "rmse_aed": 942829.9639008268,
+            "wape": 0.23602951126777366,
+            "median_absolute_error_aed": 203708.38094970165,
+            "mdape": 0.2131882250982189,
+            "r2": 0.750152198949468,
+            "pi_80_empirical_coverage": 0.9040880503144654,
+            "pi_80_mean_width_aed": 1092513.0831728103,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Wadi Al Safa 5",
+          "n": 759,
+          "baseline_wape": 0.3772251964634884,
+          "model_metrics": {
+            "n": 759,
+            "mae_aed": 391802.49477018876,
+            "rmse_aed": 677374.4921707363,
+            "wape": 0.18781726931076054,
+            "median_absolute_error_aed": 157500.6967971098,
+            "mdape": 0.14830629607077017,
+            "r2": 0.8861523707569305,
+            "pi_80_empirical_coverage": 0.7654808959156785,
+            "pi_80_mean_width_aed": 1071686.9953981042,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Wadi Al Safa 6",
+          "n": 171,
+          "baseline_wape": 0.5275424135343476,
+          "model_metrics": {
+            "n": 171,
+            "mae_aed": 1472875.6980097282,
+            "rmse_aed": 2100208.456592627,
+            "wape": 0.2063789792625408,
+            "median_absolute_error_aed": 1027466.7446330432,
+            "mdape": 0.17440334816314423,
+            "r2": 0.6164435446551813,
+            "pi_80_empirical_coverage": 0.3216374269005848,
+            "pi_80_mean_width_aed": 1100036.9908734132,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Wadi Al Safa 7",
+          "n": 417,
+          "baseline_wape": 0.690803801312396,
+          "model_metrics": {
+            "n": 417,
+            "mae_aed": 490748.226679951,
+            "rmse_aed": 792870.2836667466,
+            "wape": 0.23916480539615992,
+            "median_absolute_error_aed": 336015.45113437483,
+            "mdape": 0.2274727082815024,
+            "r2": 0.8560382849168107,
+            "pi_80_empirical_coverage": 0.7577937649880095,
+            "pi_80_mean_width_aed": 1081837.472399167,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        },
+        {
+          "community": "Warsan Fourth",
+          "n": 252,
+          "baseline_wape": 0.4066944541708742,
+          "model_metrics": {
+            "n": 252,
+            "mae_aed": 105343.15097854665,
+            "rmse_aed": 172369.21560957414,
+            "wape": 0.15743783021281296,
+            "median_absolute_error_aed": 50420.85164099699,
+            "mdape": 0.09503901183252286,
+            "r2": 0.6394887351278412,
+            "pi_80_empirical_coverage": 0.9801587301587301,
+            "pi_80_mean_width_aed": 1037839.3661808682,
+            "pi_80_median_width_aed": 1100036.9908734132
+          }
+        }
+      ],
+      "moving_block_bootstrap_95ci": {
+        "status": "computed",
+        "method": "moving-block bootstrap over consecutive calendar months",
+        "replicates": 1000,
+        "number_of_test_months": 6,
+        "block_length_months": 3,
+        "interval_level": 0.95,
+        "intervals": {
+          "wape": [
+            0.20670767974127396,
+            0.20929580802102574
+          ],
+          "mae_aed": [
+            393644.37889100524,
+            398851.32794941857
+          ],
+          "pi80_coverage": [
+            0.8125906142693629,
+            0.8260229132569558
+          ],
+          "wape_improvement_vs_baseline": [
+            51.539736608600265,
+            54.82263395819789
+          ]
+        },
+        "caveat": "Intervals are descriptive; few time blocks, missing months, and regime changes limit inference."
+      }
+    },
+    {
+      "name": "origin_2025",
+      "train_start": "2016-01-04",
+      "train_end": "2025-12-31",
+      "calibration_start": "2026-01-01",
+      "calibration_end": "2026-06-30",
+      "test_start": "2026-07-01",
+      "test_end": "2026-12-07",
+      "train_n": 264010,
+      "calibration_n": 17875,
+      "test_n": 14403,
+      "baseline_metrics": {
+        "n": 14403,
+        "mae_aed": 788138.1833298618,
+        "rmse_aed": 1827732.023964167,
+        "wape": 0.45368497792299933,
+        "median_absolute_error_aed": 365000.0,
+        "mdape": 0.33188682352257426,
+        "r2": 0.14818187863164978
+      },
+      "model_metrics": {
+        "n": 14403,
+        "mae_aed": 415819.6246396756,
+        "rmse_aed": 1123178.831016777,
+        "wape": 0.2393629965084998,
+        "median_absolute_error_aed": 172709.10941440845,
+        "mdape": 0.1511158463106067,
+        "r2": 0.678323265394383,
+        "pi_80_empirical_coverage": 0.820870651947511,
+        "pi_80_mean_width_aed": 1027922.7465172125,
+        "pi_80_median_width_aed": 1039032.177588963
+      },
+      "relative_wape_improvement_percent": 47.240264025421375,
+      "conformal_quantile_aed": 519516.0887944815,
+      "unsupported_area_type_rows": 29,
+      "unsupported_area_type_fraction": 0.0020134694160938694,
+      "unsupported_area_type_metrics": {
+        "n": 29,
+        "mae_aed": 1285355.6096685885,
+        "rmse_aed": 1341055.0041972678,
+        "wape": 0.5476747362766472,
+        "median_absolute_error_aed": 1279172.7157684942,
+        "mdape": 0.5443618295356019,
+        "r2": -2.649100235895821,
+        "pi_80_empirical_coverage": 0.0,
+        "pi_80_mean_width_aed": 1039032.1775889628,
+        "pi_80_median_width_aed": 1039032.177588963
+      },
+      "supported_area_type_metrics": {
+        "n": 14374,
+        "mae_aed": 414065.30826526077,
+        "rmse_aed": 1122696.5209090165,
+        "wape": 0.238522045514049,
+        "median_absolute_error_aed": 172192.01525573852,
+        "mdape": 0.15053292083273706,
+        "r2": 0.6791040296881662,
+        "pi_80_empirical_coverage": 0.8225267844719633,
+        "pi_80_mean_width_aed": 1027900.3328883632,
+        "pi_80_median_width_aed": 1039032.177588963
+      },
+      "community_metrics_min_100_rows": [
+        {
+          "community": "Al Barsha South Fifth",
+          "n": 222,
+          "baseline_wape": 0.3732768266509673,
+          "model_metrics": {
+            "n": 222,
+            "mae_aed": 240084.71377520182,
+            "rmse_aed": 332617.0361484294,
+            "wape": 0.23239991946702365,
+            "median_absolute_error_aed": 151481.07885590167,
+            "mdape": 0.1779112901195217,
+            "r2": 0.45776793987085485,
+            "pi_80_empirical_coverage": 0.8783783783783784,
+            "pi_80_mean_width_aed": 1028215.8697610789,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Barsha South Fourth",
+          "n": 1866,
+          "baseline_wape": 0.37319838822464496,
+          "model_metrics": {
+            "n": 1866,
+            "mae_aed": 215338.0660484153,
+            "rmse_aed": 363802.1776458148,
+            "wape": 0.21541834459216982,
+            "median_absolute_error_aed": 154334.34128272306,
+            "mdape": 0.17030048351745686,
+            "r2": 0.5182906144580013,
+            "pi_80_empirical_coverage": 0.9346195069667739,
+            "pi_80_mean_width_aed": 1037188.0101184255,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Barshaa South Third",
+          "n": 485,
+          "baseline_wape": 0.4234837319080949,
+          "model_metrics": {
+            "n": 485,
+            "mae_aed": 173265.06930626527,
+            "rmse_aed": 261448.86854038376,
+            "wape": 0.1680259982408398,
+            "median_absolute_error_aed": 107950.35624846292,
+            "mdape": 0.12764758850070584,
+            "r2": 0.7227516692513793,
+            "pi_80_empirical_coverage": 0.934020618556701,
+            "pi_80_mean_width_aed": 1037919.8699452685,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Hebiah First",
+          "n": 149,
+          "baseline_wape": 0.42127428554823476,
+          "model_metrics": {
+            "n": 149,
+            "mae_aed": 330504.6829463848,
+            "rmse_aed": 771742.4559553493,
+            "wape": 0.20510423211531426,
+            "median_absolute_error_aed": 137023.42687366658,
+            "mdape": 0.11448255561293519,
+            "r2": 0.5959399231960718,
+            "pi_80_empirical_coverage": 0.8590604026845637,
+            "pi_80_mean_width_aed": 1039032.1775889631,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Hebiah Fourth",
+          "n": 418,
+          "baseline_wape": 0.382509224412945,
+          "model_metrics": {
+            "n": 418,
+            "mae_aed": 140602.93837448178,
+            "rmse_aed": 241817.94210637134,
+            "wape": 0.17541268413885852,
+            "median_absolute_error_aed": 73175.10305129585,
+            "mdape": 0.1208379180018821,
+            "r2": 0.6667471406873271,
+            "pi_80_empirical_coverage": 0.9473684210526315,
+            "pi_80_mean_width_aed": 1025938.8937755147,
+            "pi_80_median_width_aed": 1039032.1775889628
+          }
+        },
+        {
+          "community": "Al Hebiah Second",
+          "n": 120,
+          "baseline_wape": 0.33021218343416847,
+          "model_metrics": {
+            "n": 120,
+            "mae_aed": 106744.0618685398,
+            "rmse_aed": 188833.50923413737,
+            "wape": 0.14303088227768185,
+            "median_absolute_error_aed": 53242.70943745106,
+            "mdape": 0.08130528430573727,
+            "r2": 0.6909847743671719,
+            "pi_80_empirical_coverage": 0.9583333333333334,
+            "pi_80_mean_width_aed": 1030258.5542020899,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Hebiah Third",
+          "n": 170,
+          "baseline_wape": 0.45854642542455853,
+          "model_metrics": {
+            "n": 170,
+            "mae_aed": 118244.2684655289,
+            "rmse_aed": 222767.2030202247,
+            "wape": 0.11140488718060287,
+            "median_absolute_error_aed": 64767.25884661329,
+            "mdape": 0.06797756115508549,
+            "r2": 0.9127491498286296,
+            "pi_80_empirical_coverage": 0.9588235294117647,
+            "pi_80_mean_width_aed": 1038559.6404212886,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Jadaf",
+          "n": 269,
+          "baseline_wape": 0.4311952447066667,
+          "model_metrics": {
+            "n": 269,
+            "mae_aed": 405317.31503245066,
+            "rmse_aed": 673382.6634268215,
+            "wape": 0.2480406970493765,
+            "median_absolute_error_aed": 216324.32572700968,
+            "mdape": 0.16014765682204074,
+            "r2": 0.6620167317663972,
+            "pi_80_empirical_coverage": 0.7881040892193308,
+            "pi_80_mean_width_aed": 1039032.177588963,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Khairan First",
+          "n": 431,
+          "baseline_wape": 0.32266416898210765,
+          "model_metrics": {
+            "n": 431,
+            "mae_aed": 357980.5544008317,
+            "rmse_aed": 647269.6789354951,
+            "wape": 0.13054878990742136,
+            "median_absolute_error_aed": 186111.83125737403,
+            "mdape": 0.08107935267709215,
+            "r2": 0.7599120329495171,
+            "pi_80_empirical_coverage": 0.8074245939675174,
+            "pi_80_mean_width_aed": 1038957.1200773238,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Merkadh",
+          "n": 838,
+          "baseline_wape": 0.4888767903832708,
+          "model_metrics": {
+            "n": 838,
+            "mae_aed": 237143.92000236036,
+            "rmse_aed": 529249.9471261025,
+            "wape": 0.15220867192706056,
+            "median_absolute_error_aed": 125678.3940067857,
+            "mdape": 0.09756273581326785,
+            "r2": 0.7997968464776646,
+            "pi_80_empirical_coverage": 0.9069212410501193,
+            "pi_80_mean_width_aed": 1038971.064733361,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Thanyah Fifth",
+          "n": 509,
+          "baseline_wape": 0.5783191936327226,
+          "model_metrics": {
+            "n": 509,
+            "mae_aed": 873656.9016620148,
+            "rmse_aed": 2534862.996495542,
+            "wape": 0.3743263335188213,
+            "median_absolute_error_aed": 295830.63495077984,
+            "mdape": 0.19133171393259588,
+            "r2": 0.38798844941283994,
+            "pi_80_empirical_coverage": 0.6895874263261297,
+            "pi_80_mean_width_aed": 1038934.9157148971,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Thanyah First",
+          "n": 104,
+          "baseline_wape": 0.43163432810124164,
+          "model_metrics": {
+            "n": 104,
+            "mae_aed": 689813.1093673636,
+            "rmse_aed": 1213885.1658072183,
+            "wape": 0.39747185383237404,
+            "median_absolute_error_aed": 315365.8475557354,
+            "mdape": 0.2659593106402411,
+            "r2": 0.009248953085777334,
+            "pi_80_empirical_coverage": 0.6538461538461539,
+            "pi_80_mean_width_aed": 1038400.4422624401,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Thanyah Third",
+          "n": 196,
+          "baseline_wape": 0.4496447955515066,
+          "model_metrics": {
+            "n": 196,
+            "mae_aed": 418148.4202907073,
+            "rmse_aed": 825228.6977725409,
+            "wape": 0.17980770098436524,
+            "median_absolute_error_aed": 233857.62005783897,
+            "mdape": 0.13518814057914938,
+            "r2": 0.7101784403481799,
+            "pi_80_empirical_coverage": 0.8010204081632653,
+            "pi_80_mean_width_aed": 1038269.8614788118,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Warsan First",
+          "n": 568,
+          "baseline_wape": 0.3417695155089943,
+          "model_metrics": {
+            "n": 568,
+            "mae_aed": 83973.61978282407,
+            "rmse_aed": 135161.4945135198,
+            "wape": 0.17184026937191277,
+            "median_absolute_error_aed": 40124.344399141555,
+            "mdape": 0.09981502726364339,
+            "r2": 0.682868971348522,
+            "pi_80_empirical_coverage": 0.9964788732394366,
+            "pi_80_mean_width_aed": 909876.7499775456,
+            "pi_80_median_width_aed": 939612.220705703
+          }
+        },
+        {
+          "community": "Al Wasl",
+          "n": 148,
+          "baseline_wape": 0.451364534279797,
+          "model_metrics": {
+            "n": 148,
+            "mae_aed": 1011760.2323749516,
+            "rmse_aed": 2202279.028551093,
+            "wape": 0.22508089839734313,
+            "median_absolute_error_aed": 439872.751024107,
+            "mdape": 0.1287474047393909,
+            "r2": 0.6129145209404754,
+            "pi_80_empirical_coverage": 0.581081081081081,
+            "pi_80_mean_width_aed": 1039032.1775889631,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Al Yelayiss 2",
+          "n": 283,
+          "baseline_wape": 0.3779494044203075,
+          "model_metrics": {
+            "n": 283,
+            "mae_aed": 200346.42525703282,
+            "rmse_aed": 267750.56674140267,
+            "wape": 0.1612351752321721,
+            "median_absolute_error_aed": 140201.27249943605,
+            "mdape": 0.1338504727527763,
+            "r2": 0.7048426384401748,
+            "pi_80_empirical_coverage": 0.950530035335689,
+            "pi_80_mean_width_aed": 1037572.0389801485,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Burj Khalifa",
+          "n": 682,
+          "baseline_wape": 0.5030737803630431,
+          "model_metrics": {
+            "n": 682,
+            "mae_aed": 996749.6574782189,
+            "rmse_aed": 2105304.160650032,
+            "wape": 0.279799047987077,
+            "median_absolute_error_aed": 479998.158030799,
+            "mdape": 0.1912302743673936,
+            "r2": 0.5679336022966552,
+            "pi_80_empirical_coverage": 0.533724340175953,
+            "pi_80_mean_width_aed": 1039032.1775889627,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Business Bay",
+          "n": 1358,
+          "baseline_wape": 0.4682406373059195,
+          "model_metrics": {
+            "n": 1358,
+            "mae_aed": 519017.91977435385,
+            "rmse_aed": 1214946.4795231859,
+            "wape": 0.25828564271971766,
+            "median_absolute_error_aed": 257931.6517956222,
+            "mdape": 0.17969807861247394,
+            "r2": 0.5612432830288188,
+            "pi_80_empirical_coverage": 0.7621502209131075,
+            "pi_80_mean_width_aed": 1038451.5890287026,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Hadaeq Sheikh Mohammed Bin Rashid",
+          "n": 481,
+          "baseline_wape": 0.4215620342077867,
+          "model_metrics": {
+            "n": 481,
+            "mae_aed": 307056.8828279267,
+            "rmse_aed": 471391.5766706342,
+            "wape": 0.1367197161705778,
+            "median_absolute_error_aed": 192567.83404110442,
+            "mdape": 0.10188263874419762,
+            "r2": 0.839402326828488,
+            "pi_80_empirical_coverage": 0.8336798336798337,
+            "pi_80_mean_width_aed": 1039032.1775889627,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Jabal Ali First",
+          "n": 717,
+          "baseline_wape": 0.39197073557957185,
+          "model_metrics": {
+            "n": 717,
+            "mae_aed": 165438.4741566626,
+            "rmse_aed": 265633.79738505237,
+            "wape": 0.1683566172487673,
+            "median_absolute_error_aed": 105337.04687457648,
+            "mdape": 0.12674753691657475,
+            "r2": 0.7124664550059743,
+            "pi_80_empirical_coverage": 0.9539748953974896,
+            "pi_80_mean_width_aed": 1036962.1586964533,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Madinat Al Mataar",
+          "n": 254,
+          "baseline_wape": 0.3947448732288694,
+          "model_metrics": {
+            "n": 254,
+            "mae_aed": 136293.94204703683,
+            "rmse_aed": 188547.12752877804,
+            "wape": 0.1499285682275287,
+            "median_absolute_error_aed": 86956.75669470051,
+            "mdape": 0.12502168843673733,
+            "r2": 0.8257782484807388,
+            "pi_80_empirical_coverage": 0.9803149606299213,
+            "pi_80_mean_width_aed": 1009113.4424800779,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Marsa Dubai",
+          "n": 1074,
+          "baseline_wape": 0.5255723041160907,
+          "model_metrics": {
+            "n": 1074,
+            "mae_aed": 1024798.6618320604,
+            "rmse_aed": 1954540.148075277,
+            "wape": 0.3382332984832706,
+            "median_absolute_error_aed": 575658.426348957,
+            "mdape": 0.274378580451595,
+            "r2": 0.5022898309031645,
+            "pi_80_empirical_coverage": 0.4664804469273743,
+            "pi_80_mean_width_aed": 1039032.1775889627,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Me'Aisem First",
+          "n": 364,
+          "baseline_wape": 0.45332257250396396,
+          "model_metrics": {
+            "n": 364,
+            "mae_aed": 198863.1047516989,
+            "rmse_aed": 283073.9766124885,
+            "wape": 0.25012477055606375,
+            "median_absolute_error_aed": 137665.4785105675,
+            "mdape": 0.20931682807453372,
+            "r2": 0.7408427188023765,
+            "pi_80_empirical_coverage": 0.9258241758241759,
+            "pi_80_mean_width_aed": 982604.1073384469,
+            "pi_80_median_width_aed": 1039032.1775889628
+          }
+        },
+        {
+          "community": "Nadd Hessa",
+          "n": 433,
+          "baseline_wape": 0.4468478998434397,
+          "model_metrics": {
+            "n": 433,
+            "mae_aed": 209737.56957434973,
+            "rmse_aed": 373097.31885000836,
+            "wape": 0.2293467396494929,
+            "median_absolute_error_aed": 125840.00793973648,
+            "mdape": 0.1813621329475434,
+            "r2": 0.4785026567224605,
+            "pi_80_empirical_coverage": 0.9330254041570438,
+            "pi_80_mean_width_aed": 1009552.7912305646,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Palm Jumeirah",
+          "n": 243,
+          "baseline_wape": 0.5642760014577284,
+          "model_metrics": {
+            "n": 243,
+            "mae_aed": 1594294.041184961,
+            "rmse_aed": 2981189.2661817027,
+            "wape": 0.2998169298956523,
+            "median_absolute_error_aed": 654393.765417085,
+            "mdape": 0.19149611892493623,
+            "r2": 0.5626101947345075,
+            "pi_80_empirical_coverage": 0.3950617283950617,
+            "pi_80_mean_width_aed": 1039032.1775889631,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Wadi Al Safa 2",
+          "n": 308,
+          "baseline_wape": 0.40358857523352154,
+          "model_metrics": {
+            "n": 308,
+            "mae_aed": 183042.96478153707,
+            "rmse_aed": 225664.84867317462,
+            "wape": 0.19529141941718958,
+            "median_absolute_error_aed": 163367.12327254767,
+            "mdape": 0.17354056863058703,
+            "r2": 0.5781180258416132,
+            "pi_80_empirical_coverage": 0.9772727272727273,
+            "pi_80_mean_width_aed": 1036483.9970713521,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Wadi Al Safa 3",
+          "n": 308,
+          "baseline_wape": 0.4251830219088129,
+          "model_metrics": {
+            "n": 308,
+            "mae_aed": 370883.5512970587,
+            "rmse_aed": 711427.4304460434,
+            "wape": 0.2807093017775759,
+            "median_absolute_error_aed": 237608.32174686785,
+            "mdape": 0.2539805689782958,
+            "r2": 0.627468215706714,
+            "pi_80_empirical_coverage": 0.8311688311688312,
+            "pi_80_mean_width_aed": 1036902.8297689124,
+            "pi_80_median_width_aed": 1039032.177588963
+          }
+        },
+        {
+          "community": "Wadi Al Safa 5",
+          "n": 243,
+          "baseline_wape": 0.32028356610987596,
+          "model_metrics": {
+            "n": 243,
+            "mae_aed": 114290.99621404422,
+            "rmse_aed": 204849.73075102226,
+            "wape": 0.16372918354604188,
+            "median_absolute_error_aed": 60514.77938531537,
+            "mdape": 0.1062883336857617,
+            "r2": 0.5421079132476454,
+            "pi_80_empirical_coverage": 0.9835390946502057,
+            "pi_80_mean_width_aed": 998989.9387704573,
+            "pi_80_median_width_aed": 1039032.1775889628
+          }
+        },
+        {
+          "community": "Warsan Fourth",
+          "n": 127,
+          "baseline_wape": 0.3533665687416341,
+          "model_metrics": {
+            "n": 127,
+            "mae_aed": 168133.7459051291,
+            "rmse_aed": 213927.1169984405,
+            "wape": 0.24735805228788044,
+            "median_absolute_error_aed": 136305.73342433939,
+            "mdape": 0.2345925094542571,
+            "r2": 0.11889142205601033,
+            "pi_80_empirical_coverage": 0.984251968503937,
+            "pi_80_mean_width_aed": 970894.5314757853,
+            "pi_80_median_width_aed": 1019923.3358097421
+          }
+        }
+      ],
+      "moving_block_bootstrap_95ci": {
+        "status": "computed",
+        "method": "moving-block bootstrap over consecutive calendar months",
+        "replicates": 1000,
+        "number_of_test_months": 6,
+        "block_length_months": 3,
+        "interval_level": 0.95,
+        "intervals": {
+          "wape": [
+            0.22862937763358684,
+            0.2472439533220245
+          ],
+          "mae_aed": [
+            399194.7080865295,
+            429773.76445150527
+          ],
+          "pi80_coverage": [
+            0.8065019193857965,
+            0.8406131531234547
+          ],
+          "wape_improvement_vs_baseline": [
+            45.98354931494996,
+            48.9882647934382
+          ]
+        },
+        "caveat": "Intervals are descriptive; few time blocks, missing months, and regime changes limit inference."
+      }
+    }
+  ],
+  "caveat": "Historical rolling-origin evidence is not a guarantee under future market or policy changes."
+}
